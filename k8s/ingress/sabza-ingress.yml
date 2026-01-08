@@ -8,8 +8,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-  - host: sabza.local          # <--- Added this line for unique hostt
-    http:
+  - http:
       paths:
       - path: /api
         pathType: Prefix
@@ -25,4 +24,3 @@ spec:
             name: sabza-frontend-service
             port:
               number: 80
-
