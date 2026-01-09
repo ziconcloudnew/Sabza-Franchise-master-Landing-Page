@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: franchise-cert
+  namespace: ecoledger
+spec:
+  secretName: franchise-tls
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: franchise.sabza.me
+  dnsNames:
+  - franchise.sabza.me

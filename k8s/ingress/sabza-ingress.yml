@@ -7,6 +7,10 @@ metadata:
     kubernetes.io/ingress.class: "nginx"
 spec:
   ingressClassName: nginx
+  tls:
+  - hosts:
+    - franchise.sabza.me
+    secretName: franchise-tls   # This secret will be created by cert-manager
   rules:
   - host: franchise.sabza.me
     http:
