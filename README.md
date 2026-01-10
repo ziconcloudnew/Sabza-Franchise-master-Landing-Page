@@ -126,3 +126,54 @@ The platform follows a **frontend–backend–database** model:
 - Open new terminal
 - Direct to folder containing main project (cd "sabza-franchise-)
 - "npm run dev" to run frontend
+
+# 🚀 Deployment & Infrastructure
+
+## 🎯 Overview
+Sabza Franchise is deployed as containerized microservices on Kubernetes with secure HTTPS access enabled via cert-manager and Let's Encrypt.
+
+## 🌐 Domain Setup
+- Domain `franchise.sabza.me` points to the Kubernetes ingress IP.
+- Verified using DNS tools (`nslookup`, `dig`).
+
+## 🐳 Docker Containerization
+- Frontend and backend services are containerized using Dockerfiles.
+- Images are built and pushed to a container registry.
+
+## ☸️ Kubernetes Manifests
+- Manifests include:
+  - Deployments for frontend and backend pods
+  - Services exposing pods within the cluster
+  - Ingress configured for `franchise.sabza.me` with TLS using cert-manager
+  - Certificate resource in `sabza-namespace` linked to letsencrypt-prod ClusterIssuer
+
+## 🔐 TLS & Security
+- cert-manager manages automated issuance and renewal of TLS certificates via Let's Encrypt.
+- Ingress is annotated for cert-manager to provision certs.
+
+## 🔄 CI/CD & DevSecOps Pipeline
+- Automated pipeline for:
+  - Building Docker images
+  - Scanning images for vulnerabilities (using Trivy/Snyk)
+  - Pushing images to registry
+  - Deploying updated manifests securely to the cluster
+
+## ⚙️ Continuous Deployment with ArgoCD
+- ArgoCD syncs manifests from Git repository.
+- Automates deployment, rollback, and supports autoscaling configurations.
+
+## ✅ Deployment Steps Summary
+1. Set DNS for `franchise.sabza.me`
+2. Build & push Docker images
+3. Apply Kubernetes manifests (Deployment, Service, Ingress, Certificate)
+4. Trigger CI/CD pipeline for secure deployment
+5. Let ArgoCD manage deployment sync and autoscaling
+6. Access app securely at `https://franchise.sabza.me`
+
+---
+
+# How to run locally  
+- Build Docker images with `docker build`  
+- Push images to your registry  
+- Apply manifests with `kubectl apply -f <manifest>`  
+- Use ArgoCD for GitOps-based deployment automation  
