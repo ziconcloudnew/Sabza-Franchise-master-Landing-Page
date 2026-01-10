@@ -2,7 +2,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: franchise-cert
-  namespace: ecoledger
+  namespace: sabza-namespace
 spec:
   secretName: franchise-tls
   issuerRef:
