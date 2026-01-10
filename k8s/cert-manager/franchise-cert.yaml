@@ -6,7 +6,7 @@ metadata:
 spec:
   secretName: franchise-tls
   issuerRef:
-    name: letsencrypt-staging
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: franchise.sabza.me
   dnsNames:
